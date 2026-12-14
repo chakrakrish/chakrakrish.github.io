@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chakkravarthi Krushnasamy A — SDET II</title>
+<meta name="claude:search" content="A one-page portfolio site for an SDET and QA automation engineer. It shows selected test automation work, experience on a time-scale band, grouped skills and contact links. Deep navy page with sky-blue and pink accents, styled like a test run report.">
+<meta name="description" content="SDET II portfolio: web, mobile, API, data and AI/LLM test automation with Python, Playwright, Appium, Pytest and Java.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal site for hiring managers: confident, specific, calm
+   IDEA a test run report: suites, pass marks, durations, a run summary
+   PICTURE the Sparta Maps regression run drawn at true scale, 2 days vs 3-4 hours
+   COLOUR deep sea #0a2540 ground, sky #8fd3ff, white, signal pink #ff5c8a
+   TYPE Hanken Grotesk 300 very large + Hanken Grotesk
+   LAYOUT strips on one left edge; hero = name and pitch over a full-width run chart */
+:root{color-scheme:dark;--bg:#0a2540;--deep:#071a2e;--panel:#0f2f50;--line:#24496f;--ink:#f4f8fc;--mute:#a9bfd6;--sky:#8fd3ff;--pink:#ff5c8a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px);font-weight:300;margin-bottom:28px}
+h3{font-size:21px;font-weight:500;line-height:1.25}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:500;text-decoration:none;border:1.5px solid var(--sky);color:var(--sky);background:none;font:inherit;cursor:pointer}
+.btn.solid{background:var(--pink);border-color:var(--pink);color:#0a2540}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:12px max(5vw,16px)}
+.logo{font-weight:700;font-size:19px;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo span{color:var(--pink)}
+.nav a.l{color:var(--mute);text-decoration:none;font-size:15px;padding:8px 0}
+.nav a.l:hover{color:var(--ink)}
+.nav .btn{min-height:38px;font-size:15px}
+@media(max-width:600px){.nav a.l{display:none}}
+</style>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">ck<span>.</span></a>
+    <a class="l" href="#work">Work</a>
+    <a class="l" href="#experience">Experience</a>
+    <a class="l" href="#skills">Skills</a>
+    <a class="l" href="#contact">Contact</a>
+    <a class="btn" href="resume.pdf">Resume</a>
+  </div>
+</nav>
+
+<style>
+.hero{background:var(--bg);padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 48px;align-items:end}
+.open{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--sky);margin-bottom:22px}
+.open i{width:10px;height:10px;border-radius:50%;background:#45e0a0;box-shadow:0 0 0 4px rgba(69,224,160,.18)}
+.hero h1{font-size:clamp(44px,7.4vw,92px);font-weight:300}
+.hero h1 b{font-weight:700;display:block}
+.pitch{color:var(--mute);max-width:56ch;margin:22px 0 26px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;border-left:1px solid var(--line);padding-left:28px}
+.stats b{display:block;font-size:clamp(34px,4vw,46px);font-weight:300;line-height:1;color:var(--ink)}
+.stats span{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.hero .top{grid-template-columns:minmax(0,1fr)}.stats{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:22px}}
+.run{margin-top:clamp(36px,5vw,64px);background:var(--deep);border-top:1px solid var(--line);padding:clamp(28px,4vw,48px) max(5vw,16px) clamp(32px,4vw,52px);margin-inline:calc(-1*max(5vw,16px))}
+.run .wrap{display:grid;gap:18px}
+.runhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline}
+.runhead h3{font-size:clamp(22px,2.6vw,30px);font-weight:400}
+.runhead p{margin:0;color:var(--mute);font-size:15px}
+.lane{display:grid;grid-template-columns:11em minmax(0,1fr) 6em;gap:16px;align-items:center}
+.lane .who{font-size:15px;color:var(--mute);line-height:1.3}
+.lane .who b{display:block;color:var(--ink);font-weight:500}
+.track{position:relative;height:34px;border-radius:6px;background:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),var(--line) calc(12.5% - 1px) 12.5%)}
+.bar{position:absolute;inset:0 auto 0 0;border-radius:6px;width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.bar.man{background:repeating-linear-gradient(135deg,#ff5c8a 0 10px,#e04a76 10px 20px)}
+.bar.auto{background:linear-gradient(90deg,#8fd3ff,#c6ebff)}
+.lane .t{font-size:clamp(20px,2.4vw,28px);font-weight:500;white-space:nowrap;text-align:right}
+.axis{display:grid;grid-template-columns:11em minmax(0,1fr) 6em;gap:16px;font-size:13px;color:var(--mute)}
+.axis div{display:flex;justify-content:space-between}
+.note{font-size:14px;color:var(--mute);margin:4px 0 0}
+@media(max-width:600px){.lane,.axis{grid-template-columns:minmax(0,1fr) 4.6em}.lane .who{grid-column:1/-1}.axis>span{display:none}.axis div{grid-column:1}}
+</style>
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="open"><i></i>Open to SDET and QA automation roles · 4 years · Immediate joiner · Bangalore</div>
+        <h1>Chakkravarthi<b>Krushnasamy A</b></h1>
+        <p class="pitch">SDET II with 4 years of automating web, mobile, API, data and performance tests. At SatSure I built and maintained 1,200+ automated tests across 5 geospatial products with Python, Playwright, Appium and Pytest, and used LLMs to run plain-English test cases and triage failures.</p>
+        <div class="ctas">
+          <a class="btn solid" href="#work">See my work</a>
+          <a class="btn" href="resume.pdf">Download resume</a>
+        </div>
+      </div>
+      <div class="stats">
+        <div><b>4 yrs</b><span>test automation experience</span></div>
+        <div><b>1,200+</b><span>automated tests across 5 products</span></div>
+        <div><b>3–4 h</b><span>Sparta Maps regression, down from 2 days</span></div>
+        <div><b>2 h</b><span>MunichRE regression, down from 1 day</span></div>
+      </div>
+    </div>
+    <section class="run" aria-label="Regression run times before and after automation">
+      <div class="wrap">
+        <div class="runhead">
+          <h3>Regression runs, before and after automation</h3>
+          <p>Same scope, drawn to one scale</p>
+        </div>
+        <div class="lane">
+          <div class="who"><b>Sparta Maps</b>manual</div>
+          <div class="track"><div class="bar man" data-w="100"></div></div>
+          <div class="t">2 days</div>
+        </div>
+        <div class="lane">
+          <div class="who"><b>Sparta Maps</b>Appium, Pytest, Jenkins</div>
+          <div class="track"><div class="bar auto" data-w="22"></div></div>
+          <div class="t">3–4 h</div>
+        </div>
+        <div class="lane">
+          <div class="who"><b>MunichRE</b>manual</div>
+          <div class="track"><div class="bar man" data-w="50"></div></div>
+          <div class="t">1 day</div>
+        </div>
+        <div class="lane">
+          <div class="who"><b>MunichRE</b>Playwright, Pytest</div>
+          <div class="track"><div class="bar auto" data-w="12.5"></div></div>
+          <div class="t">2 h</div>
+        </div>
+        <div class="axis"><span></span><div><span>0 h</span><span>8 h</span><span>16 h</span></div><span></span></div>
+        <p class="note">Scale assumes 8-hour working days.</p>
+      </div>
+    </section>
+  </div>
+</header>
+
+<style>
+.ticker{background:var(--pink);color:#0a2540;overflow:hidden;white-space:nowrap;font-weight:500;padding:12px 0}
+.ticker div{display:inline-block;animation:slide 38s linear infinite}
+.ticker span{margin:0 18px}
+@keyframes slide{to{transform:translateX(-50%)}}
+</style>
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<style>
+.does{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.does article{padding:26px 26px 28px 0;border-bottom:1px solid var(--line)}
+.does article:not(:nth-child(3n)){border-right:1px solid var(--line);margin-right:0}
+.does article:nth-child(3n+2),.does article:nth-child(3n){padding-left:26px}
+.does p{color:var(--mute);margin:10px 0 0;font-size:16px}
+.does .k{color:var(--sky);font-size:14px;margin-top:12px}
+@media(max-width:860px){.does{grid-template-columns:minmax(0,1fr)}.does article{border-right:0!important;padding-left:0!important}}
+</style>
+<section class="band" id="services">
+  <div class="wrap">
+    <h2>What I test, and how</h2>
+    <div class="does" id="does"></div>
+  </div>
+</section>
+
+<style>
+#work{background:var(--deep)}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.case{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.case .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute)}
+.case .pass{color:#45e0a0;font-weight:500}
+.case p{margin:0;color:var(--mute);font-size:16px}
+.case ul{margin:0;padding-left:18px;color:var(--ink);font-size:16px}
+.case li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.chips span{font-size:13px;padding:4px 10px;border-radius:999px;background:#0a2540;color:var(--sky);border:1px solid var(--line)}
+.case.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 36px}
+@media(max-width:760px){.cases{grid-template-columns:minmax(0,1fr)}.case.big{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+    <div class="cases" id="cases"></div>
+  </div>
+</section>
+
+<style>
+.tl{position:relative;margin:8px 0 36px}
+.years{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:14px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:6px}
+.spans{position:relative;height:64px;margin-top:10px}
+.span{position:absolute;top:0;height:64px;border-radius:8px;padding:10px 14px;font-size:15px;line-height:1.25;overflow:hidden}
+.span b{display:block;font-size:17px}
+.span.g{background:var(--sky);color:#0a2540}
+.span.s{background:var(--pink);color:#0a2540}
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+.job .when{font-size:15px;color:var(--mute);margin:6px 0 12px}
+.job ul{margin:0;padding-left:18px;color:var(--mute)}
+.job li{margin:6px 0}
+.job li b{color:var(--ink);font-weight:500}
+@media(max-width:760px){.jobs{grid-template-columns:minmax(0,1fr)}.span{font-size:13px;padding:8px 10px}.span b{font-size:14px}}
+</style>
+<section class="band" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="tl" aria-hidden="true">
+      <div class="years"><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+      <div class="spans">
+        <div class="span g" style="left:0;width:52%"><b>Gloify</b>QA Engineer</div>
+        <div class="span s" style="left:52.6%;width:47.4%"><b>SatSure</b>SDET II</div>
+      </div>
+    </div>
+    <div class="jobs">
+      <article class="job">
+        <h3>SDET II, SatSure</h3>
+        <div class="when">Mar 2025 – Present · Bangalore · satellite-data and geospatial analytics</div>
+        <ul>
+          <li><b>Sparta Maps:</b> regression from 2 days to 3–4 hours with 330 Appium Android tests and 225 API tests in Jenkins.</li>
+          <li><b>MunichRE platform:</b> manual testing plus 500+ automated Playwright UI and API tests; regression from 1 day to 2 hours.</li>
+          <li><b>More suites:</b> Data Catalog (120 tests), ITC crop monitoring (66), pgSTAC OAuth 2.0 and API-key authorization.</li>
+          <li><b>Agentic QA:</b> built a feature-QA autopilot (Claude Code skill) for Sparta Maps release validation, an LLM QA copilot, and agents connected through MCP.</li>
+          <li>Load-tested search and pgSTAC APIs with JMeter and Locust, monitoring the pgSTAC runs in Grafana.</li>
+          <li>Found 30–40 defects per bi-weekly release in a 10–15 member team, and mentored 2 junior QA engineers.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <h3>QA Engineer, Gloify</h3>
+        <div class="when">Jan 2023 – Feb 2025 · Bangalore · promoted from Associate QA Engineer in May 2023</div>
+        <ul>
+          <li><b>Built a hybrid Selenium + TestNG framework</b> in Java for ITER B2B, a corporate cab-rental platform.</li>
+          <li><b>Automated REST APIs</b> with REST Assured using POJOs and spec builders.</li>
+          <li>Ran suites in <b>Jenkins CI</b> with GitHub version control.</li>
+          <li>Led manual and automation testing for ITER B2C on web, Android and iOS.</li>
+          <li>Validated backend data with SQL; cross-browser testing on Chrome and Firefox.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+#skills{background:var(--deep)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:26px 36px}
+.skills h3{font-size:17px;color:var(--sky);margin-bottom:10px}
+.skills p{margin:0;color:var(--ink);font-size:16px}
+.edu{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
+.edu span{color:var(--mute)}
+</style>
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills" id="skl"></div>
+    <div class="edu"><h3>B.Tech</h3><span>Anna University, Chennai</span></div>
+  </div>
+</section>
+
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.contact h2{font-size:clamp(36px,5vw,58px)}
+.mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 24px}
+.mail code{font:inherit;font-size:clamp(18px,2.2vw,22px);color:var(--ink);overflow-wrap:anywhere}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+form{display:grid;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+label{font-size:15px;color:var(--mute);display:grid;gap:6px}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;width:100%}
+textarea{min-height:120px;resize:vertical}
+#status{margin:0;font-size:15px;color:var(--sky);min-height:1.4em}
+@media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+</style>
+<section class="band" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Hiring an SDET? Let's talk.</h2>
+      <p style="color:var(--mute)">Looking for SDET and QA automation roles at the 4-year level. Based in Bangalore and available to join immediately.</p>
+      <div class="mail"><code id="em">itsme.chakrakrish@gmail.com</code><button class="btn" id="copy" type="button">Copy email</button></div>
+      <div class="links">
+        <a class="btn" href="https://www.linkedin.com/in/chakkravarthi-krushnasamy-arivazhagan-694b8679">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/chakrakrish">GitHub ↗</a>
+        <a class="btn" href="resume.pdf">Resume (PDF)</a>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <label for="n">Your name<input id="n" autocomplete="name"></label>
+      <label for="c">Company<input id="c" autocomplete="organization"></label>
+      <label for="r">Reaching out about<select id="r"><option>A full-time SDET role</option><option>A contract role</option><option>Something else</option></select></label>
+      <label for="m">Message<textarea id="m"></textarea></label>
+      <button class="btn solid" type="submit">Write the email</button>
+      <p id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:24px">
+  <div class="wrap"><span>© 2026 Chakkravarthi Krushnasamy A</span><span>Hand-built with HTML, CSS and JavaScript</span><a href="#top">Back to top ↑</a></div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stack=['Python','Pytest','Playwright','Appium','Java','JavaScript','Postman','Selenium','REST Assured','TestNG','DeepEval','Great Expectations','STAC','PostgreSQL','JMeter','Locust','Jenkins','Docker','Allure','Playwright MCP','Claude Code','Cursor','Kiro','Grafana'];
+const t=stack.map(s=>'<span>'+esc(s)+'</span>').join('<span>·</span>');
+document.getElementById('tick').innerHTML=t+'<span>·</span>'+t+'<span>·</span>';
+
+const does=[
+['Web and end-to-end automation','Playwright and Selenium suites on the Page Object Model, with SSO session reuse and TOTP-based MFA handled in fixtures.','Playwright · Selenium · Pytest · TestNG'],
+['Mobile automation','Appium suites for Android, run on parallel emulator lanes and scheduled in Jenkins.','Appium · Pytest · pytest-xdist'],
+['API testing','Functional and authorization checks: OAuth 2.0, API keys and fine-grained permissions.','Postman (JavaScript) · HTTPX · REST Assured'],
+['Testing AI and LLM apps','Harnesses that check what an AI agent queries and returns, and evals that score agent behaviour.','Playwright · Pytest · DeepEval'],
+['Agentic QA','A Claude Code autopilot that takes a feature from Jira to sign-off, an LLM copilot for plain-English test runs, and agents connected through MCP.','Claude Code · MCP · LLM APIs'],
+['Data and performance','Data quality rules for geospatial catalogs, and load tests for APIs and web UIs.','Great Expectations · JMeter · Locust']
+];
+document.getElementById('does').innerHTML=does.map(d=>'<article><h3>'+esc(d[0])+'</h3><p>'+esc(d[1])+'</p><div class="k">'+esc(d[2])+'</div></article>').join('');
+
+const cases=[
+{big:1,org:'SatSure',when:'2025–2026',title:'Sparta Maps: Android, API and dashboard automation',desc:'A field-mapping app with an Android client, app and dashboard APIs, and a web dashboard. Regression took two days by hand.',pts:['330 Android tests with Appium, run on parallel emulator lanes','225 app and dashboard API tests, plus dashboard UI checks','Scheduled through Jenkins pipelines; regression down from 2 days to 3–4 hours'],tags:['Appium','Pytest','HTTPX','Playwright','Jenkins']},
+{big:1,org:'SatSure · client: MunichRE',when:'2025–2026',title:'MunichRE platform: manual and automated testing',desc:'A remote-sensing platform built for MunichRE, with a data explorer, workbench and access management.',pts:['Manual testing from written test cases, then 500+ automated UI and API tests','Postman collections with JavaScript tests for the backend APIs, saving about 8 hours of backend testing per release','SSO session reuse and TOTP-based MFA handled in Pytest fixtures','Regression down from 1 day to 2 hours'],tags:['Playwright','Pytest','Allure','Python']},
+{big:1,org:'SatSure',when:'2026',title:'Agentic QA: feature-QA autopilot and agent tooling',desc:'A Claude Code skill that takes a feature from Jira and the build to sign-off, used for Sparta Maps release validation.',pts:['Reads Jira, the repos and the build, then writes test cases, automates and runs them, triages failures, drafts bugs and prepares sign-off','A sandboxed job runner lets the agent drive Appium and adb on a real phone; only allowlisted tools run, everything else is refused and logged','Playwright and PostgreSQL MCP set up so agents can drive browsers and query test data'],tags:['Claude Code','MCP','Appium','Playwright','PostgreSQL']},
+{org:'SatSure',when:'2026',title:'AI QA copilot',desc:'An LLM agent that runs test cases written in plain English, or read from CSV trackers, in a real browser.',pts:['Playwright makes the assertions, so verdicts come from page facts, not the model','Each run writes a pytest file, trace, JUnit XML and a bug report with a Jira payload','A CI flag clusters failures and skips by root cause'],tags:['Python','Playwright','LLM APIs','Pytest plugin']},
+{org:'SatSure',when:'2026',title:'Testing LLM agents',desc:'End-to-end and eval-based testing for AI features.',pts:['Geo-analytics agent harness: 15 prompts across Iceberg, STAC and PostgreSQL found 3 defects before release','DeepEval example scoring a LangChain agent on task completion and tool correctness'],tags:['Playwright','Pytest','DeepEval','LangChain']},
+{org:'SatSure',when:'2026',title:'pgSTAC API authorization suite',desc:'Access-control tests for the STAC catalog API.',pts:['OAuth 2.0 for human, service and machine-to-machine users','API keys and OpenFGA permission checks, including production runs'],tags:['Pytest','HTTPX','OAuth 2.0','OpenFGA']},
+{org:'SatSure',when:'2026',title:'Data quality and more product suites',desc:'Automated checks for data products and two more web products.',pts:['STAC data quality pipeline validating 8 satellite data products with Great Expectations','Data Catalog (120 tests) and ITC crop monitoring (66 tests), each test traced to a written case ID'],tags:['Great Expectations','pandas','pgSTAC','Playwright']},
+{org:'Gloify',when:'2023–2025',title:'ITER cab-rental platform, B2B and B2C',desc:'Corporate and consumer cab booking for airport, outstation and interoffice trips.',pts:['Hybrid Selenium + TestNG framework in Java with Maven','REST Assured API suite with POJOs and spec builders, run in Jenkins','Manual and automated testing on web, Android and iOS'],tags:['Java','Selenium','REST Assured','Jenkins']}
+];
+document.getElementById('cases').innerHTML=cases.map(c=>'<article class="case'+(c.big?' big':'')+'"><div><div class="meta"><span class="pass">✓ shipped</span><span>'+esc(c.org)+'</span><span>'+esc(c.when)+'</span></div><h3 style="margin-top:10px">'+esc(c.title)+'</h3><p style="margin-top:10px">'+esc(c.desc)+'</p></div><div style="display:flex;flex-direction:column;gap:12px"><ul>'+c.pts.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul><div class="chips">'+c.tags.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div></div></article>').join('');
+
+const skills=[
+['Languages','Python, Java, JavaScript, SQL'],
+['Web and mobile','Playwright, Selenium WebDriver, Appium (Android), Pytest, TestNG, Page Object Model, BDD'],
+['API','Postman (JavaScript test scripts), Requests, HTTPX, REST Assured, JUnit 5, OAuth 2.0 and API-key testing'],
+['AI and LLM testing','AI-assisted test generation and triage, Claude Code (skills, CLAUDE.md), MCP (Playwright, PostgreSQL), AI agents, LLM agent testing, DeepEval, Cursor, Kiro'],
+['Data and geospatial','STAC, pgSTAC, Great Expectations, pandas, PostgreSQL, Apache Iceberg'],
+['Performance','JMeter, Locust, Grafana, Lighthouse'],
+['CI/CD','Jenkins, Docker, Git, Bitbucket, GitHub, Maven, pytest-xdist'],
+['Reporting and tools','Allure, pytest-html, Jira, ClickUp, QA Touch'],
+['Practices','Agile, shift-left testing, test case traceability, test strategy']
+];
+document.getElementById('skl').innerHTML=skills.map(s=>'<div><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></div>').join('');
+
+requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll('.bar').forEach(b=>b.style.width=b.dataset.w+'%'),120));
+
+const st=document.getElementById('status');
+document.getElementById('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('itsme.chakrakrish@gmail.com');st.textContent='Email copied.';}
+  catch(e){st.textContent='Copy blocked here. The address is itsme.chakrakrish@gmail.com';}
+});
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const subj=v('r')+(v('c')?' at '+v('c'):'');
+  const body='Hi Chakkravarthi,\n\n'+v('m')+'\n\n'+v('n');
+  st.textContent='Opening your email app. If nothing opens, write to itsme.chakrakrish@gmail.com.';
+  location.href='mailto:itsme.chakrakrish@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+});
+}
+</script>
+</body>
+</html>
